@@ -21,7 +21,7 @@ tmux send-keys -t $SESSION_NAME 'source /opt/ros/jazzy/setup.bash && sleep 3 && 
 # 3. Split the left pane vertically and run the ROS-Gazebo Bridge (Bottom-Left)
 tmux select-pane -t 0
 tmux split-window -v -t $SESSION_NAME
-tmux send-keys -t $SESSION_NAME 'source /opt/ros/jazzy/setup.bash && sleep 5 && ros2 run ros_gz_bridge parameter_bridge /cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist' C-m
+tmux send-keys -t $SESSION_NAME 'source /opt/ros/jazzy/setup.bash && sleep 5 && ros2 run ros_gz_bridge parameter_bridge /cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist /joint_states@sensor_msgs/msg/JointState[gz.msgs.Model /imu@sensor_msgs/msg/Imu[gz.msgs.IMU' C-m
 
 # 4. Split the right pane vertically and start the Python teleop script
 tmux split-window -h -t $SESSION_NAME

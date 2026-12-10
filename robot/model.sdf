@@ -31,6 +31,15 @@
           <diffuse>0.1 0.5 0.8 1</diffuse>
         </material>
       </visual>
+
+      <!-- IMU Sensor -->
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <visualize>true</visualize>
+        <topic>/imu</topic>
+        <gz_frame_id>chassis</gz_frame_id>
+      </sensor>
     </link>
 
     <!-- Left Wheel Link -->
@@ -170,5 +179,17 @@
       <topic>/cmd_vel</topic>
     </plugin>
 
+    <!-- IMU System Plugin -->
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu">
+    </plugin>
+
+    <!-- Wheel Encoder (Joint State Publisher) Plugin -->
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+
   </model>
 </sdf>
+
